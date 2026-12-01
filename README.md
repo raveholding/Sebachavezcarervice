@@ -159,3 +159,7 @@ Pantalla **Operación → Impresiones** (dueño, jefe de taller y recepción) y 
 - Los respaldos de la versión demo anterior no son compatibles.
 
 Desarrollado por **VINCULAR BUSINESS** · (387) 4484132 · vincularbusiness@gmail.com · “Tu idea, en buenas manos.”
+
+## Rediseño de pantallas (01/12/2026)
+- Mismo rediseño que Almacén RAVE: en el celular toda tabla que no entra pasa a tarjetas (Repuestos, Caja, Clientes, Compras, Personal…), ayudas largas plegadas, orden más claro del contenido y diseño profesional en computadora.
+- Se agrega con `python3 tools/vb_diseno.py index.html` (código en `tools/vb_diseno.js`); se adapta solo a este sistema (sus pantallas se pintan con `renderView`). Las pantallas y funciones del taller no cambian.
