@@ -2901,8 +2901,8 @@ if(typeof VB_CLIENTE!=='undefined'&&!VB_CLIENTE){const _rsD=renderShell;renderSh
    - Menú digital público: los pedidos y turnos online se mandan a public.pedidos_publicos y llegan a todos los equipos.
    Sólo para el sistema real (no en #practica). Configuración: NUBE_URL, NUBE_KEY (clave publicable) y NUBE_TALLER. */
 const NUBE_URL='https://mkzygcblwurwfsytdzwx.supabase.co';
-const NUBE_KEY='__NUBE_KEY__';
-const NUBE_TALLER='__NUBE_TALLER__';
+const NUBE_KEY='sb_publishable_J0Zh_MDZ3mhgTtocpaemiA_fzuNSGK0';
+const NUBE_TALLER='d2f6a4a4-d803-480e-bbc0-3cc4c756b8a1';
 const NUBE_ON=MODO==='real'&&!/^__/.test(NUBE_KEY)&&!/^__/.test(NUBE_TALLER);
 const NUBE_LS='sbcs_nube_'+MODO, NUBE_HS='sbcs_nube_hash_'+MODO;
 const NUBE_UNSHIFT=new Set(['audit','entregas','garantias','ots','pedidos','ptsMov','solic','ventas']);
