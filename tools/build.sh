@@ -7,4 +7,6 @@ D=$(dirname "$0")
 cp "$D/base.html" index.html
 python3 "$D/demo_patch.py" index.html --cliente
 python3 "$D/seba_final.py" index.html
+python3 "$D/nube_patch.py" index.html
 python3 "$D/pwa.py" . "SebaChavez Car Service" "SebaChavez" "$D/logo_cliente.jpg"
+python3 "$D/vb_diseno.py" index.html
