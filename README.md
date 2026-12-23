@@ -163,3 +163,12 @@ Desarrollado por **VINCULAR BUSINESS** · (387) 4484132 · vincularbusiness@gmai
 ## Rediseño de pantallas (01/12/2026)
 - Mismo rediseño que Almacén RAVE: en el celular toda tabla que no entra pasa a tarjetas (Repuestos, Caja, Clientes, Compras, Personal…), ayudas largas plegadas, orden más claro del contenido y diseño profesional en computadora.
 - Se agrega con `python3 tools/vb_diseno.py index.html` (código en `tools/vb_diseno.js`); se adapta solo a este sistema (sus pantallas se pintan con `renderView`). Las pantallas y funciones del taller no cambian.
+
+## Nube del taller (Supabase) · sincronización entre equipos (v9)
+- El sistema **sigue funcionando sin internet** y guardando todo en el equipo. Si el equipo está conectado a la nube, cada cliente, vehículo, OT, repuesto, venta, turno, etc. se guarda también como un registro en Supabase y **todos los equipos ven lo mismo**.
+- Sincroniza cada 15 s, al guardar y al volver internet. Abajo a la izquierda se ve el estado: *En la nube*, *Sincronizando…*, *Sin internet: se sube al volver*.
+- **Conectar un equipo** (solo el dueño): tocar el estado ☁ → correo y contraseña de la cuenta de nube del taller. La primera vez: si la nube está vacía, sube los datos del equipo; si el equipo está vacío, baja los de la nube; si los dos tienen datos, pregunta (antes de bajar guarda una copia automática).
+- **Conflictos:** por registro, queda el último cambio que llegó a la nube.
+- **Menú digital público:** los pedidos y turnos online se envían a la nube y aparecen en todos los equipos del taller.
+- Base de datos: `tools/nube_001_sincronizacion.sql` (pegar en el SQL Editor). Conexión: `tools/nube.cfg` con `key=` (clave **publicable**, nunca la secreta) y `taller=` (id del taller). Sin ese archivo la nube queda apagada. Código: `tools/vb_nube.js`, se agrega con `tools/nube_patch.py` en `tools/build.sh`.
+- Límites: el mecánico sigue sin ver precios en la app, pero los datos del taller viajan completos a cada equipo conectado. Las fotos de diagnóstico viajan dentro de la OT. El catálogo del menú público todavía se arma con los datos del equipo donde se abre.
