@@ -10,3 +10,4 @@ python3 "$D/seba_final.py" index.html
 python3 "$D/nube_patch.py" index.html
 python3 "$D/pwa.py" . "SebaChavez Car Service" "SebaChavez" "$D/logo_cliente.jpg"
 python3 "$D/vb_diseno.py" index.html
+python3 "$D/vb_estetica.py" index.html

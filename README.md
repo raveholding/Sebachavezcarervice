@@ -172,3 +172,9 @@ Desarrollado por **VINCULAR BUSINESS** · (387) 4484132 · vincularbusiness@gmai
 - **Menú digital público:** los pedidos y turnos online se envían a la nube y aparecen en todos los equipos del taller.
 - Base de datos: `tools/nube_001_sincronizacion.sql` (pegar en el SQL Editor). Conexión: `tools/nube.cfg` con `key=` (clave **publicable**, nunca la secreta) y `taller=` (id del taller). Sin ese archivo la nube queda apagada. Código: `tools/vb_nube.js`, se agrega con `tools/nube_patch.py` en `tools/build.sh`.
 - Límites: el mecánico sigue sin ver precios en la app, pero los datos del taller viajan completos a cada equipo conectado. Las fotos de diagnóstico viajan dentro de la OT. El catálogo del menú público todavía se arma con los datos del equipo donde se abre.
+
+## Estética final de Vincular Business (v10 · 23/12/2026)
+- Negro #0B0B0D y naranja #FF841A, letra Plus Jakarta Sans y **acceso en pantalla dividida** con el pie de Vincular Business, igual que la última demo del taller antes del cambio de motor (V27.64–V27.66).
+- **Sólo diseño:** no cambia ninguna función, pantalla ni dato. Si en un equipo ya se eligió tema claro u oscuro, se respeta; si no, arranca en oscuro.
+- Botones principales e «Instalar aplicación» en naranja con letra oscura (antes quedaban en azul).
+- Se aplica con `python3 tools/vb_estetica.py index.html` (incluido en `tools/build.sh`). `tools/vb_skin.py` y `tools/vb_login_skin.py` son copias de `AlmacenRAVE/tools/demos`.
