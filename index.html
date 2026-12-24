@@ -171,7 +171,7 @@ tr.off td{opacity:.5}
 .vbl-card .users{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
 @media (max-width:1023px){.vbl-on{grid-template-columns:1fr}.vbl-show{display:none!important}}
 </style>
-<style id="vb-skin-seba">html .btn.p,html[data-theme] .btn.p,html[data-theme] .btn.p.s{background:#FF841A!important;border-color:#FF841A!important;color:#0B0B0D!important}html .btn.p:hover,html[data-theme] .btn.p:hover{background:#E86F05!important;border-color:#E86F05!important}#vbinst{background:#FF841A!important;color:#0B0B0D!important}#vbinst:hover{background:#E86F05!important}</style>
+<style id="vb-skin-seba">html .btn.p,html[data-theme] .btn.p,html[data-theme] .btn.p.s{background:#FF841A!important;border-color:#FF841A!important;color:#0B0B0D!important}html .btn.p:hover,html[data-theme] .btn.p:hover{background:#E86F05!important;border-color:#E86F05!important}#vbinst{background:#FF841A!important;color:#0B0B0D!important}#vbinst:hover{background:#E86F05!important}html[data-theme=light] .vbl-on{background:#F4F4F5!important}html[data-theme=light] .vbl-card{background:#fff!important;border-color:#E4E4E7!important;color:#18181B!important;box-shadow:0 18px 50px rgba(0,0,0,.08)!important}html[data-theme=light] .vbl-card .ubtn{background:#fff!important;border-color:#E4E4E7!important;color:#18181B!important}html[data-theme=light] .vbl-foot{color:#52525B}html[data-theme=light] .vbl-foot b{color:#18181B}html[data-theme=light] .vbl-foot a{border-color:#D4D4D8;color:#52525B}#vbltema{position:fixed;top:14px;right:14px;z-index:60;min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid rgba(255,255,255,.18);background:#141417;color:#F4F4F5;font:600 14px "Plus Jakarta Sans",Inter,system-ui,sans-serif;cursor:pointer}html[data-theme=light] #vbltema{background:#fff;color:#18181B;border-color:#D4D4D8}#vbltema:focus-visible{outline:3px solid #FF841A;outline-offset:2px}</style>
 </head>
 <body>
 <div id="login"></div>
@@ -2952,19 +2952,21 @@ function nubeRegistros(){const R={};
  return R}
 
 /* --- HTTP --- */
+const NUBE_SINRESP='No se pudo llegar a la nube. Revisá que haya internet y que el proyecto de Supabase esté activo (no pausado).';
+async function nubeFetch(u,o){try{return await fetch(u,o)}catch(e){throw new Error(NUBE_SINRESP)}}
 async function nubeHttp(path,o){o=o||{};const hd=Object.assign({apikey:NUBE_KEY,'Content-Type':'application/json'},o.headers||{});
  if(!o.anon&&NUBE.s&&NUBE.s.token)hd.Authorization='Bearer '+NUBE.s.token;
- let r=await fetch(NUBE_URL+path,{method:o.method||'GET',headers:hd,body:o.body?JSON.stringify(o.body):undefined});
+ let r=await nubeFetch(NUBE_URL+path,{method:o.method||'GET',headers:hd,body:o.body?JSON.stringify(o.body):undefined});
  if(r.status===401&&!o.anon&&!o.retry&&NUBE.s&&NUBE.s.refresh){await nubeRefrescar();return nubeHttp(path,Object.assign({},o,{retry:true}))}
  if(!r.ok){let m='';try{const j=await r.json();m=j.msg||j.message||j.error_description||j.error||''}catch(e){}throw new Error(m||('Error '+r.status))}
  const tx=await r.text();return tx?JSON.parse(tx):null}
-async function nubeRefrescar(){const r=await fetch(NUBE_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:NUBE_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:NUBE.s.refresh})});
+async function nubeRefrescar(){const r=await nubeFetch(NUBE_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:NUBE_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:NUBE.s.refresh})});
  if(!r.ok){NUBE.s.token='';NUBE.est='login';nubeGuardarEstado();throw new Error('La sesión de la nube venció: volvé a conectar.')}
  const j=await r.json();NUBE.s.token=j.access_token;NUBE.s.refresh=j.refresh_token;nubeGuardarEstado()}
 
 /* --- Conectar este equipo --- */
 async function nubeConectar(mail,pass){
- const r=await fetch(NUBE_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:NUBE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:mail,password:pass})});
+ const r=await nubeFetch(NUBE_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:NUBE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:mail,password:pass})});
  if(!r.ok)throw new Error('Correo o contraseña de la nube incorrectos.');
  const j=await r.json();NUBE.s={token:j.access_token,refresh:j.refresh_token,uid:j.user&&j.user.id,mail,cursor:'',taller:NUBE_TALLER};
  const m=await nubeHttp('/rest/v1/miembros?select=taller_id,rol&taller_id=eq.'+NUBE_TALLER+'&user_id=eq.'+NUBE.s.uid+'&activo=is.true');
@@ -3300,5 +3302,16 @@ function tick(){var cont=document.querySelector(C.cont);document.querySelectorAl
  if(!cont.querySelector(':scope>.vbl-show'))cont.appendChild(el('aside','vbl-show','<div class="vbl-sw"><h2>'+C.title+'</h2><p>'+C.sub+'</p>'+C.k.map(function(k){return '<div class="vbl-k"><i>'+k[0]+'</i><div><small>'+k[1]+'</small><b>'+k[2]+'</b></div></div>';}).join('')+'</div>'));
  if(!cont.querySelector(':scope>.vbl-foot')){var f=el('footer','vbl-foot','Desarrollado por <b>VINCULAR BUSINESS</b><div><a href="https://wa.me/5493874484132?text='+encodeURIComponent('Hola Vincular Business! Quiero información sobre el sistema.')+'" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">💬</a><a href="https://www.vincularbusiness.com.ar/" target="_blank" rel="noopener" title="Web" aria-label="Web">🌐</a><a href="mailto:vincularbusiness@gmail.com" title="Correo" aria-label="Correo">✉️</a></div>');card.insertAdjacentElement('afterend',f);}}
 setInterval(tick,400);document.addEventListener('DOMContentLoaded',tick);})();</script>
+<script id="vb-tema-login">(function(){
+ /* Claro / oscuro desde la pantalla de ingreso: guarda el mismo ajuste que el botón de tema de la barra superior */
+ function oscuro(){return document.documentElement.getAttribute('data-theme')==='dark'}
+ function pinta(){var b=document.getElementById('vbltema'),L=document.getElementById('login');var ver=!!(L&&!L.hidden&&L.offsetParent!==null)&&!/menu/i.test(location.hash);
+  if(!ver){if(b)b.hidden=true;return}
+  if(!b){b=document.createElement('button');b.id='vbltema';b.type='button';document.body.appendChild(b);
+   b.addEventListener('click',function(){var n=oscuro()?'light':'dark';try{localStorage.setItem('vb.theme',n)}catch(e){}
+    if(typeof themeApply==='function')themeApply();else document.documentElement.setAttribute('data-theme',n);pinta()})}
+  var d=oscuro();b.hidden=false;b.textContent=d?'☀️ Modo claro':'🌙 Modo oscuro';b.setAttribute('aria-label',d?'Pasar a modo claro':'Pasar a modo oscuro')}
+ setInterval(pinta,700);document.addEventListener('DOMContentLoaded',pinta);setTimeout(pinta,300);
+})();</script>
 </body>
 </html>

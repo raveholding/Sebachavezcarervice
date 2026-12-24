@@ -28,19 +28,21 @@ function nubeRegistros(){const R={};
  return R}
 
 /* --- HTTP --- */
+const NUBE_SINRESP='No se pudo llegar a la nube. Revisá que haya internet y que el proyecto de Supabase esté activo (no pausado).';
+async function nubeFetch(u,o){try{return await fetch(u,o)}catch(e){throw new Error(NUBE_SINRESP)}}
 async function nubeHttp(path,o){o=o||{};const hd=Object.assign({apikey:NUBE_KEY,'Content-Type':'application/json'},o.headers||{});
  if(!o.anon&&NUBE.s&&NUBE.s.token)hd.Authorization='Bearer '+NUBE.s.token;
- let r=await fetch(NUBE_URL+path,{method:o.method||'GET',headers:hd,body:o.body?JSON.stringify(o.body):undefined});
+ let r=await nubeFetch(NUBE_URL+path,{method:o.method||'GET',headers:hd,body:o.body?JSON.stringify(o.body):undefined});
  if(r.status===401&&!o.anon&&!o.retry&&NUBE.s&&NUBE.s.refresh){await nubeRefrescar();return nubeHttp(path,Object.assign({},o,{retry:true}))}
  if(!r.ok){let m='';try{const j=await r.json();m=j.msg||j.message||j.error_description||j.error||''}catch(e){}throw new Error(m||('Error '+r.status))}
  const tx=await r.text();return tx?JSON.parse(tx):null}
-async function nubeRefrescar(){const r=await fetch(NUBE_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:NUBE_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:NUBE.s.refresh})});
+async function nubeRefrescar(){const r=await nubeFetch(NUBE_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:NUBE_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:NUBE.s.refresh})});
  if(!r.ok){NUBE.s.token='';NUBE.est='login';nubeGuardarEstado();throw new Error('La sesión de la nube venció: volvé a conectar.')}
  const j=await r.json();NUBE.s.token=j.access_token;NUBE.s.refresh=j.refresh_token;nubeGuardarEstado()}
 
 /* --- Conectar este equipo --- */
 async function nubeConectar(mail,pass){
- const r=await fetch(NUBE_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:NUBE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:mail,password:pass})});
+ const r=await nubeFetch(NUBE_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:NUBE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:mail,password:pass})});
  if(!r.ok)throw new Error('Correo o contraseña de la nube incorrectos.');
  const j=await r.json();NUBE.s={token:j.access_token,refresh:j.refresh_token,uid:j.user&&j.user.id,mail,cursor:'',taller:NUBE_TALLER};
  const m=await nubeHttp('/rest/v1/miembros?select=taller_id,rol&taller_id=eq.'+NUBE_TALLER+'&user_id=eq.'+NUBE.s.uid+'&activo=is.true');
