@@ -182,3 +182,6 @@ Desarrollado por **VINCULAR BUSINESS** · (387) 4484132 · vincularbusiness@gmai
 ## Ingreso claro/oscuro y aviso de nube (v10.1 · 24/12/2026)
 - En la pantalla de ingreso, botón **Modo claro / Modo oscuro** arriba a la derecha (guarda el mismo ajuste que el botón de tema de la barra superior). El ingreso ahora también se ve en claro.
 - Si la nube no responde, el aviso dice «No se pudo llegar a la nube. Revisá que haya internet y que el proyecto de Supabase esté activo (no pausado).» en lugar de «Failed to fetch».
+
+## Mejoras de Vincular Business (24/12/2026)
+Barra superior con botones e íconos parejos (antes se cortaban los textos), menú lateral que se pliega solo con «Dejar fijo» (por persona y equipo) y asistente ✨ escrito o por voz: órdenes, turnos, repuestos, patentes, clientes, garantías, tareas, caja y cobros. Sólo lee y respeta los permisos: el mecánico nunca ve precios. Archivos `tools/vb_mejoras.js` y `tools/vb_mejoras.py` (los corre `tools/build.sh`). No cambia datos ni funciones.
