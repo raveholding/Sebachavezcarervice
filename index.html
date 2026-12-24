@@ -3382,6 +3382,20 @@ side.addEventListener('focusin',e=>{try{if(e.target.matches(':focus-visible'))ab
 side.addEventListener('click',e=>{if(e.pointerType!=='touch'||innerWidth<=900||fijo()||side.classList.contains('mj-ab'))return;e.preventDefault();e.stopPropagation();ab(true)},true);
 document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!side.contains(e.target))ab(false)},true);
 
+/* ---------- regla de Vincular Business: al marcar un artículo se pasa SIEMPRE a la cantidad ----------
+   Ventas de mostrador y repuestos de la orden: Enter en el buscador (o elegir de la lista) → cantidad → Enter agrega y vuelve a buscar. */
+const PQ={vt_q:['vt_rep','vt_rqty','vtaddrep'],o_rq:['o_rep','o_rqty','otaddrep']},porSel=k=>Object.keys(PQ).find(q=>PQ[q][0]===k),porQty=k=>Object.keys(PQ).find(q=>PQ[q][1]===k);
+const aCant=k=>{const i=document.getElementById(PQ[k][1]);if(i){i.focus();i.select()}};
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key!=='Enter'||!t||!t.id)return;
+ if(PQ[t.id]){const v=t.value.trim();e.preventDefault();e.stopPropagation();if(!v)return;const s=document.getElementById(PQ[t.id][0]),c=t.dataset.chg;if(c&&CHG[c])CHG[c](t);
+  const ex=DB.repuestos.filter(r=>r.activo&&[r.cod,r.codProv].concat(r.cods||[]).some(z=>z&&String(z).toLowerCase()===v.toLowerCase()));if(s&&ex.length===1&&[...s.options].some(o=>o.value===ex[0].id))s.value=ex[0].id;
+  if(s&&!repOf(s.value)){const o=[...s.options].find(z=>repOf(z.value));if(o)s.value=o.value}
+  if(!s||!repOf(s.value)){toast('No encontré «'+v+'».',1);return}if(s.dataset.chg&&CHG[s.dataset.chg])CHG[s.dataset.chg](s);aCant(t.id);return}
+ const k=porQty(t.id);if(k){e.preventDefault();e.stopPropagation();const v=t.value.trim(),q0=document.getElementById(k);
+  if(/^\d{6,}$/.test(v)){t.value='1';if(q0){q0.value=v;q0.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}))}return}
+  const b=document.querySelector('[data-act="'+PQ[k][2]+'"]');if(b)b.click();setTimeout(()=>{const q=document.getElementById(k);if(q)q.focus()},60)}},true);
+document.addEventListener('change',e=>{const k=e.target&&porSel(e.target.id);if(k&&repOf(e.target.value))setTimeout(()=>aCant(k),30)});
+
 /* ---------- 3) asistente ---------- */
 const Z=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9% ]/g,' ').replace(/\s+/g,' ').trim();
 const pl=(n,a,b)=>n+' '+(n===1?a:b),R=(m,go,b)=>({m,go,b}),NOP='Tu usuario no tiene permiso para ver eso, o el módulo está apagado.';
