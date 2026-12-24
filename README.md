@@ -178,3 +178,7 @@ Desarrollado por **VINCULAR BUSINESS** · (387) 4484132 · vincularbusiness@gmai
 - **Sólo diseño:** no cambia ninguna función, pantalla ni dato. Si en un equipo ya se eligió tema claro u oscuro, se respeta; si no, arranca en oscuro.
 - Botones principales e «Instalar aplicación» en naranja con letra oscura (antes quedaban en azul).
 - Se aplica con `python3 tools/vb_estetica.py index.html` (incluido en `tools/build.sh`). `tools/vb_skin.py` y `tools/vb_login_skin.py` son copias de `AlmacenRAVE/tools/demos`.
+
+## Ingreso claro/oscuro y aviso de nube (v10.1 · 24/12/2026)
+- En la pantalla de ingreso, botón **Modo claro / Modo oscuro** arriba a la derecha (guarda el mismo ajuste que el botón de tema de la barra superior). El ingreso ahora también se ve en claro.
+- Si la nube no responde, el aviso dice «No se pudo llegar a la nube. Revisá que haya internet y que el proyecto de Supabase esté activo (no pausado).» en lugar de «Failed to fetch».
