@@ -185,3 +185,5 @@ Desarrollado por **VINCULAR BUSINESS** · (387) 4484132 · vincularbusiness@gmai
 
 ## Mejoras de Vincular Business (24/12/2026)
 Barra superior con botones e íconos parejos (antes se cortaban los textos), menú lateral que se pliega solo con «Dejar fijo» (por persona y equipo) y asistente ✨ escrito o por voz: órdenes, turnos, repuestos, patentes, clientes, garantías, tareas, caja y cobros. Sólo lee y respeta los permisos: el mecánico nunca ve precios. Archivos `tools/vb_mejoras.js` y `tools/vb_mejoras.py` (los corre `tools/build.sh`). No cambia datos ni funciones.
+
+- 25/12/2026: este sistema no lleva asistente; se apaga con `ASISTENTE=false` en `tools/vb_mejoras.js` (no se borró nada).
