@@ -187,3 +187,8 @@ Desarrollado por **VINCULAR BUSINESS** · (387) 4484132 · vincularbusiness@gmai
 Barra superior con botones e íconos parejos (antes se cortaban los textos), menú lateral que se pliega solo con «Dejar fijo» (por persona y equipo) y asistente ✨ escrito o por voz: órdenes, turnos, repuestos, patentes, clientes, garantías, tareas, caja y cobros. Sólo lee y respeta los permisos: el mecánico nunca ve precios. Archivos `tools/vb_mejoras.js` y `tools/vb_mejoras.py` (los corre `tools/build.sh`). No cambia datos ni funciones.
 
 - 25/12/2026: este sistema no lleva asistente; se apaga con `ASISTENTE=false` en `tools/vb_mejoras.js` (no se borró nada).
+
+## Control de caja (25/12/2026)
+- Dueño y jefe de taller: «🔎 Control de caja» en Caja (productos quitados o ventas borradas sin cobrar, por persona, y pérdidas del mes).
+- Recepción cierra el turno contando a ciegas: no ve lo esperado; si no coincide cuenta una vez más y la diferencia la ven el dueño y el jefe.
+- `tools/vb_control.js` se genera desde `AlmacenRAVE/tools/control` (`actualizar.sh`) y lo agrega `tools/vb_mejoras.py`.
