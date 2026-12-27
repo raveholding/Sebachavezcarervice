@@ -243,7 +243,7 @@ ACT.datinstall=async()=>{const e=window.__vbInstall;if(!e)return;e.prompt();try{
 
 /* ---------- aplicación instalable y sin conexión (service worker) ---------- */
 (function(){if(!/^https?:/.test(location.protocol))return;const hd=document.head;const add=(t,a)=>{const e=document.createElement(t);Object.keys(a).forEach(k=>e.setAttribute(k,a[k]));hd.appendChild(e)};
- add('link',{rel:'manifest',href:'manifest.webmanifest'});add('link',{rel:'apple-touch-icon',href:'icon-192.png'});add('meta',{name:'theme-color',content:'#23262b'});add('meta',{name:'mobile-web-app-capable',content:'yes'})})();
+ add('link',{rel:'manifest',href:'manifest.webmanifest'});add('link',{rel:'apple-touch-icon',href:'icon-180.png'});add('meta',{name:'theme-color',content:'#23262b'});add('meta',{name:'mobile-web-app-capable',content:'yes'})})();
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__vbInstall=e});
 (function(){if(!('serviceWorker' in navigator)||!/^https?:/.test(location.protocol))return;
  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{
