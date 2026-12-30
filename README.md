@@ -76,7 +76,7 @@ Mismos módulos que la demo [tallermecnicoSVBdemo](https://raveholding.github.io
 - `index.html` se genera con `sh tools/build.sh` a partir de `tools/base.html` (el núcleo del taller) más los módulos de `tools/`, que son los mismos que usa la demo.
 - Los cambios propios del taller se hacen en `tools/base.html`, y después se vuelve a correr el armado.
 
-## Diseño Sistema VB (esqueleto V27.2, sección 7)
+## Diseño Sistema VB (sección 7)
 Capa de diseño común a los dos sistemas (`tools/vb_ux.js`). No quita funciones: reordena y agrega.
 - **Barra lateral por secciones plegables:** Operación del taller · Logística e inventario · Clientes y fidelidad · Equipo · Sistema. Arriba van los botones principales **Vender [F1]** y **Nueva orden [F2]**, y en la barra se ven los avisos (órdenes, stock bajo en amarillo, pedidos y tareas).
 - **Barra superior:** nombre del negocio, estado (modo, caja abierta o cerrada, de un día anterior en rojo), **buscador Ctrl + K**, **campana de avisos** con lista, **tema** (Automático → Claro → Oscuro), acceso al menú público y usuario con su rol.
@@ -174,7 +174,7 @@ Desarrollado por **VINCULAR BUSINESS** · (387) 4484132 · vincularbusiness@gmai
 - Límites: el mecánico sigue sin ver precios en la app, pero los datos del taller viajan completos a cada equipo conectado. Las fotos de diagnóstico viajan dentro de la OT. El catálogo del menú público todavía se arma con los datos del equipo donde se abre.
 
 ## Estética final de Vincular Business (v10 · 23/12/2026)
-- Negro #0B0B0D y naranja #FF841A, letra Plus Jakarta Sans y **acceso en pantalla dividida** con el pie de Vincular Business, igual que la última demo del taller antes del cambio de motor (V27.64–V27.66).
+- Negro #0B0B0D y naranja #FF841A, letra Plus Jakarta Sans y **acceso en pantalla dividida** con el pie de Vincular Business, igual que la última demo del taller antes del cambio de motor.
 - **Sólo diseño:** no cambia ninguna función, pantalla ni dato. Si en un equipo ya se eligió tema claro u oscuro, se respeta; si no, arranca en oscuro.
 - Botones principales e «Instalar aplicación» en naranja con letra oscura (antes quedaban en azul).
 - Se aplica con `python3 tools/vb_estetica.py index.html` (incluido en `tools/build.sh`). `tools/vb_skin.py` y `tools/vb_login_skin.py` son copias de `AlmacenRAVE/tools/demos`.
