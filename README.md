@@ -192,3 +192,12 @@ Barra superior con botones e íconos parejos (antes se cortaban los textos), men
 - Dueño y jefe de taller: «🔎 Control de caja» en Caja (productos quitados o ventas borradas sin cobrar, por persona, y pérdidas del mes).
 - Recepción cierra el turno contando a ciegas: no ve lo esperado; si no coincide cuenta una vez más y la diferencia la ven el dueño y el jefe.
 - `tools/vb_control.js` se genera desde `AlmacenRAVE/tools/control` (`actualizar.sh`) y lo agrega `tools/vb_mejoras.py`.
+
+## Vincular Business 1.0 (30/12/2026)
+- **Calendario y recordatorios** (Alt + A): turnos, tareas, próximo service y mantenimientos, más recordatorios propios con hora. Los recordatorios se guardan en la lista `recs` y se sincronizan solos (sin cambios en la base).
+- **Consultar precio y stock** (Alt + P o botón en Ventas de mostrador) sin cargar la venta. **Calculadora** (Alt + C).
+- **Motivo** cuando toda la venta de mostrador queda sin cobrar; se ve en Control de caja.
+- **Informes de ventas** (dueño y jefe): por producto o servicio, cliente, responsable, día y medio de pago. Suma mostrador y órdenes entregadas.
+- **Avisos y sonidos** por equipo, en Configuración → Funcionamiento. Cada función se prende o apaga en Configuración → Módulos.
+- El mecánico no ve precios, consulta ni informes. Sin asistente de voz.
+- `tools/vb_extras.js` se genera con `python3 AlmacenRAVE/tools/ong/armar-extras.py taller tools/vb_extras.js`. Prueba: `python3 tools/pruebas/x1.py` (modo práctica).
